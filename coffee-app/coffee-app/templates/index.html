@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Rating</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            margin: 10px auto;
+            padding: 15px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px gray;
+        }
+        button {
+            padding: 8px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>☕ Coffee Rating App</h2>
+
+{% for coffee in coffees %}
+<div class="card">
+    <h3>{{ coffee[1] }}</h3>
+    <p>Votes: {{ coffee[2] }}</p>
+    <a href="/vote/{{ coffee[0] }}">
+        <button>Vote 👍</button>
+    </a>
+</div>
+{% endfor %}
+
+</body>
+</html>
